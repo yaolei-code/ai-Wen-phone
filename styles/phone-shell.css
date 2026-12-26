@@ -1096,6 +1096,25 @@
     background: var(--c-page-body-bg);
   }
 
+  html[data-android-viewport="true"] {
+    --android-visible-height: var(--mobile-viewport-height, 100dvh);
+    --phone-screen-height: calc(var(--android-visible-height) - max(12px, env(safe-area-inset-bottom, 0px)));
+    height: var(--android-visible-height);
+  }
+
+  html[data-android-viewport="true"] body,
+  html[data-android-viewport="true"] .app-root,
+  html[data-android-viewport="true"] .app-root.splash-root {
+    height: var(--android-visible-height);
+  }
+
+  /* The shell already fits above the keyboard; legacy full-screen lifting would
+     move its header off-screen and apply the compensation a second time. */
+  html[data-android-viewport="true"] .phone-shell-wrap {
+    margin-top: 0;
+    transform: none;
+  }
+
   .app-root {
     width: 100vw;
     height: 100lvh;

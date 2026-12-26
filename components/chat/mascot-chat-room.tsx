@@ -1187,7 +1187,7 @@ export function MascotChatRoom({ onBack, onDeleted }: MascotChatRoomProps) {
                         type="button"
                         onClick={() => void handleSend()}
                         disabled={!chat.isThinking && !inputText.trim() && pendingImages.length === 0}
-                        className="ui-bare-btn text-[var(--c-text)]"
+                        className="ui-bare-btn chat-send-button"
                         aria-label={chat.isThinking ? "停止生成" : "发送"}
                     >
                         {chat.isThinking ? (
@@ -1198,6 +1198,7 @@ export function MascotChatRoom({ onBack, onDeleted }: MascotChatRoomProps) {
                         ) : (
                             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><line x1="22" y1="2" x2="11" y2="13" /><polygon points="22 2 15 22 11 13 2 9 22 2" /></svg>
                         )}
+                        <span>{chat.isThinking ? "停止" : "发送"}</span>
                     </button>
                     <button
                         type="button"

@@ -724,13 +724,40 @@
 
 .chat-input-bar .chat-input-actions {
   display: flex;
-  justify-content: center;
-  gap: 32px;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(4px, 2vw, 12px);
   padding: 6px 0 0;
 }
 
 .chat-input-bar .chat-input-actions .ui-bare-btn {
+  flex-shrink: 0;
+  min-width: 32px;
+  min-height: 44px;
   font-size: 0;
+}
+
+.chat-input-bar .chat-input-actions .chat-send-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 68px;
+  padding: 0 10px;
+  border-radius: 14px;
+  background: var(--c-text-title);
+  color: var(--c-card);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.chat-input-bar .chat-input-actions .chat-send-button svg {
+  width: 18px;
+  height: 18px;
+}
+
+.chat-input-bar .chat-input-actions .chat-send-button:disabled {
+  opacity: 0.4;
 }
 
 .chat-input-bar .chat-input-actions svg {
